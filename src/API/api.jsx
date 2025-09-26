@@ -1,5 +1,3 @@
-// src/api.jsx
-
 const BASE_URL = "http://localhost/StockTracker/backend";
 
 // ----------------- STUDENTS -----------------
@@ -47,7 +45,6 @@ export async function issueEquipment(record) {
   return res.json();
 }
 
-// Return equipment
 export async function returnEquipment(issuanceId) {
   const res = await fetch(`${BASE_URL}/issuance.php`, {
     method: "PUT",
@@ -55,5 +52,13 @@ export async function returnEquipment(issuanceId) {
     body: JSON.stringify({ issuance_id: issuanceId })
   });
   return res.json();
-  
+}
+
+export async function undoReturn(issuanceId) {
+  const res = await fetch(`${BASE_URL}/issuance.php`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ issuance_id: issuanceId })
+  });
+  return res.json();
 }
